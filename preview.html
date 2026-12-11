@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orca · Breaches when your agents ship</title>
+<title>Orca pet for Orca · Breaches when your agents ship</title>
+<meta name="description" content="A realistic killer whale pet for the Orca app. It spouts when nothing is running, porpoises while an agent works, breaches when the work ships and spy-hops when an agent needs you.">
+<meta property="og:title" content="Orca pet for Orca · Breaches when your agents ship">
+<meta property="og:description" content="A realistic killer whale pet that reacts to your Orca agents.">
+<meta property="og:image" content="https://zdraveski.github.io/orca-pet-orca/media/moods.png">
+<meta property="og:url" content="https://zdraveski.github.io/orca-pet-orca/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="media/favicon.png">
 <style>
   @font-face {
     font-family: "Young Serif";
@@ -41,6 +48,10 @@
     --orca-light-text: #0a0a0a;
     --orca-light-muted: #696969;
     --orca-light-border: #e5e5e5;
+    --st-working: #60a5fa;
+    --st-needs: #f59e0b;
+    --st-done: #34d399;
+    --st-idle: #737373;
     --display: "Young Serif", Georgia, serif;
     --text: system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -54,27 +65,27 @@
     margin: 0;
     color: var(--ink);
     font: 15px/1.55 var(--text);
+    /* The water deepens all the way down the page. */
     background:
-      radial-gradient(120% 60% at 50% -10%, rgba(127, 214, 255, 0.14), transparent 60%),
-      linear-gradient(180deg, #08304a 0%, #041b2b 38%, var(--abyss) 100%);
-    background-attachment: fixed;
+      radial-gradient(110% 900px at 50% -200px, rgba(127, 214, 255, 0.16), transparent 70%),
+      linear-gradient(180deg, #0a3550 0%, #06283d 30%, #041d2e 62%, var(--abyss) 100%);
     min-height: 100vh;
   }
   ::selection { background: rgba(127, 214, 255, 0.35); color: #fff; }
   :focus-visible { outline: 2px solid var(--spray); outline-offset: 3px; }
   a { color: var(--spray); text-underline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 16px 72px; }
 
-  header { text-align: center; margin-bottom: 40px; }
+  header { text-align: center; margin-bottom: 44px; }
   h1 {
-    font: 400 clamp(2.4rem, 6vw, 3.75rem)/1.05 var(--display);
+    font: 400 clamp(2.6rem, 7vw, 4.25rem)/1 var(--display);
     letter-spacing: -0.02em;
-    margin: 0 0 6px;
-    text-wrap: balance;
+    margin: 0 0 10px;
   }
-  .slogan { margin: 0 0 14px; font: 400 clamp(1.25rem, 2.6vw, 1.6rem)/1.25 var(--display); color: var(--spray); text-wrap: balance; }
-  .lead { margin: 0 auto 24px; max-width: 46ch; color: var(--ink-soft); font-size: 17px; text-wrap: balance; }
+  .slogan { margin: 0 0 16px; font: 400 clamp(1.4rem, 3.4vw, 1.9rem)/1.2 var(--display); color: var(--spray); text-wrap: balance; }
+  .lead { margin: 0 auto 26px; max-width: 48ch; color: var(--ink-soft); font-size: 17px; text-wrap: balance; }
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
   .btn {
@@ -88,16 +99,81 @@
   .btn:hover { background: rgba(127, 214, 255, 0.16); }
   .btn-primary { background: var(--spray); border-color: var(--spray); color: #03202f; padding: 0 20px; min-height: 44px; font-size: 15px; }
   .btn-primary:hover { background: #a6e3ff; }
+  .btn-small { min-height: 34px; padding: 0 12px; font-size: 13px; }
   .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .btn svg.solid { fill: currentColor; stroke: none; width: 14px; height: 14px; }
+  .btn svg.solid { fill: currentColor; stroke: none; width: 12px; height: 12px; }
   .btn svg[hidden] { display: none; }
   .btn kbd { font: 12px var(--mono); color: var(--ink-soft); }
   @media (hover: none) { .btn kbd { display: none; } }
 
-  .toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-    gap: 12px 20px; margin: 0 0 28px;
+  .notice {
+    max-width: 560px; margin: 0 auto 40px; padding: 18px 20px;
+    border: 1px solid rgba(255, 170, 150, 0.4); border-radius: 12px;
+    background: rgba(255, 120, 100, 0.08); color: #ffd9d1; text-align: center;
   }
+  .notice p { margin: 0 0 8px; }
+  .notice .hint { color: var(--ink-soft); font-size: 13px; margin: 12px 0 0; }
+  .notice code { font: 13px var(--mono); color: #fff; }
+  .notice img { display: block; width: 100%; max-width: 400px; margin: 14px auto 0; border-radius: 10px; }
+  .notice.loading { border-color: var(--line); background: rgba(127, 214, 255, 0.06); color: var(--ink-soft); }
+
+  /* Hero: the pet sitting on an Orca window while one release ships. */
+  .hero { margin: 0 auto 72px; max-width: 760px; }
+  .window {
+    --surface: var(--orca-dark); --card: var(--orca-dark-card); --text-c: var(--orca-dark-text);
+    --muted-c: var(--orca-dark-muted); --border-c: var(--orca-dark-border);
+    position: relative; display: grid; grid-template-columns: 180px 1fr;
+    height: calc(var(--pet) + 170px);
+    background: var(--surface); color: var(--text-c);
+    border: 1px solid var(--border-c); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.75);
+  }
+  body[data-bg="light"] .window {
+    --surface: var(--orca-light); --card: var(--orca-light-card); --text-c: var(--orca-light-text);
+    --muted-c: var(--orca-light-muted); --border-c: var(--orca-light-border);
+  }
+  .side { background: var(--card); border-right: 1px solid var(--border-c); padding: 14px 10px 40px; font-size: 12px; }
+  .side-title { margin: 0 6px 8px; font: 600 11px/1 var(--text); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-c); }
+  .agent { display: grid; grid-template-columns: 8px 1fr; gap: 2px 8px; align-items: center; padding: 7px 6px; border-radius: 8px; }
+  .agent.focus { background: rgba(127, 127, 127, 0.12); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--st-idle); }
+  .dot[data-s="working"] { background: var(--st-working); }
+  .dot[data-s="needs you"] { background: var(--st-needs); }
+  .dot[data-s="done"] { background: var(--st-done); }
+  .agent b { font-weight: 600; color: var(--text-c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agent span:last-child { grid-column: 2; color: var(--muted-c); font-size: 11px; }
+  .pane { position: relative; min-width: 0; }
+  .term { margin: 0; padding: 18px 20px; font: 13px/1.7 var(--mono); color: var(--muted-c); white-space: pre-wrap; }
+  .term b { color: var(--text-c); font-weight: 600; }
+  .statusbar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 14px; background: var(--card); border-top: 1px solid var(--border-c);
+    font-size: 12px; color: var(--muted-c);
+  }
+  .statusbar .who { color: var(--text-c); }
+  .pet-stage { position: absolute; right: 14px; bottom: 36px; border-radius: 10px; touch-action: none; cursor: grab; }
+  .pet-stage:active { cursor: grabbing; }
+  body[data-bg="checker"] .pet-stage {
+    background: repeating-conic-gradient(#cfd6dd 0 25%, #f3f5f7 0 50%) 0 0 / 16px 16px;
+  }
+  .hero-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 16px; }
+  .hero-state { margin: 0; font: 600 1.05rem/1.3 var(--text); }
+  .hero-state small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .steps button {
+    font: 12px/1 var(--text); padding: 7px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+  }
+  .steps button:hover { color: var(--ink); border-color: rgba(127, 214, 255, 0.4); }
+  .steps button[aria-current="step"] { background: rgba(127, 214, 255, 0.18); color: var(--ink); border-color: rgba(127, 214, 255, 0.55); font-weight: 600; }
+  .hero-hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+  section { margin-bottom: 64px; }
+  h2 { font: 400 1.75rem/1.2 var(--display); margin: 0 0 6px; text-align: center; letter-spacing: -0.01em; }
+  .section-note { margin: 0 0 24px; text-align: center; color: var(--ink-soft); }
+
+  .backdrop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: -8px 0 28px; }
   .seg { display: inline-flex; align-items: center; border: 0; margin: 0; padding: 0; }
   .seg legend { float: left; margin-right: 10px; font-size: 13px; color: var(--ink-soft); }
   .seg-options { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 22px; padding: 3px; }
@@ -109,54 +185,7 @@
   .seg input:checked + label { background: var(--spray); color: #03202f; font-weight: 600; }
   .seg input:focus-visible + label { outline: 2px solid var(--spray); outline-offset: 2px; }
   .size-note { font-size: 13px; color: var(--ink-soft); }
-  @media (pointer: coarse) {
-    .btn, .seg label { min-height: 44px; }
-  }
-
-  .notice {
-    max-width: 560px; margin: 0 auto 40px; padding: 18px 20px;
-    border: 1px solid rgba(255, 170, 150, 0.4); border-radius: 12px;
-    background: rgba(255, 120, 100, 0.08); color: #ffd9d1; text-align: center;
-  }
-  .notice p { margin: 0 0 8px; }
-  .notice .hint { color: var(--ink-soft); font-size: 13px; margin: 12px 0 0; }
-  .notice code { font: 13px var(--mono); color: #fff; }
-  .notice img { display: block; width: 100%; max-width: 420px; margin: 14px auto 0; border-radius: 10px; }
-  .notice.loading { border-color: var(--line); background: rgba(127, 214, 255, 0.06); color: var(--ink-soft); }
-
-  /* Hero: the pet sitting on an Orca window while an agent session plays out. */
-  .hero { margin: 0 auto 64px; max-width: 680px; }
-  .window {
-    --surface: var(--orca-dark); --card: var(--orca-dark-card); --text-c: var(--orca-dark-text);
-    --muted-c: var(--orca-dark-muted); --border-c: var(--orca-dark-border);
-    position: relative; height: calc(var(--pet) + 150px);
-    background: var(--surface); color: var(--text-c);
-    border: 1px solid var(--border-c); border-radius: 14px; overflow: hidden;
-    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
-  }
-  body[data-bg="light"] .window {
-    --surface: var(--orca-light); --card: var(--orca-light-card); --text-c: var(--orca-light-text);
-    --muted-c: var(--orca-light-muted); --border-c: var(--orca-light-border);
-  }
-  .term { margin: 0; padding: 18px 20px; font: 13px/1.7 var(--mono); color: var(--muted-c); white-space: pre-wrap; }
-  .term b { color: var(--text-c); font-weight: 600; }
-  .statusbar {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 0 14px; background: var(--card); border-top: 1px solid var(--border-c);
-    font-size: 12px; color: var(--muted-c);
-  }
-  .statusbar .who { color: var(--text-c); }
-  .hero .sprite.pet { position: absolute; right: 14px; bottom: 36px; }
-  .hero-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-top: 14px; }
-  .hero-state { font: 400 1.35rem/1.2 var(--display); }
-  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .steps li { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
-  .steps li.on { background: rgba(127, 214, 255, 0.16); color: var(--ink); border-color: rgba(127, 214, 255, 0.4); }
-
-  section { margin-bottom: 56px; }
-  h2 { font: 400 1.5rem/1.2 var(--display); margin: 0 0 4px; text-align: center; letter-spacing: -0.01em; }
-  .section-note { margin: 0 0 24px; text-align: center; color: var(--ink-soft); }
+  @media (pointer: coarse) { .btn, .seg label, .steps button { min-height: 44px; } }
 
   .tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
   .tile { width: calc(var(--pet) + 24px); margin: 0; }
@@ -164,7 +193,7 @@
     width: calc(var(--pet) + 24px); height: calc(var(--pet) + 24px);
     display: grid; place-items: center;
     border: 1px solid var(--line); border-radius: 16px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(127, 214, 255, 0.06);
   }
   body[data-bg="dark"] .stage { background: var(--orca-dark); border-color: #262626; }
   body[data-bg="light"] .stage { background: var(--orca-light); border-color: var(--orca-light-border); }
@@ -178,17 +207,25 @@
   .cap-when { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
   .cap-what { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
 
-  footer {
-    max-width: 640px; margin: 24px auto 0; padding-top: 40px;
-    border-top: 1px solid var(--line);
-  }
-  footer h2 { text-align: left; margin-bottom: 14px; }
-  footer ol { margin: 0 0 20px; padding-left: 1.3em; }
-  footer li { margin-bottom: 8px; }
-  footer p { margin: 16px 0 0; color: var(--ink-soft); font-size: 14px; }
-  footer code { font: 13px var(--mono); color: var(--ink); background: rgba(127, 214, 255, 0.1); padding: 2px 6px; border-radius: 6px; }
-  footer strong { color: var(--ink); }
+  .install { max-width: 600px; margin: 0 auto 64px; }
+  .install ol { margin: 0 0 18px; padding-left: 1.3em; }
+  .install li { margin-bottom: 8px; }
+  .install code, .fine code { font: 13px var(--mono); color: var(--ink); background: rgba(127, 214, 255, 0.1); padding: 2px 6px; border-radius: 6px; }
+  .install strong { color: var(--ink); }
+  .install .tip { margin: 0 0 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink-soft); font-size: 14px; }
+  .install .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .install .actions span { font-size: 13px; color: var(--ink-soft); }
 
+  details.spare { max-width: 760px; margin: 0 auto 40px; border-top: 1px solid var(--line); padding-top: 20px; }
+  details.spare summary { cursor: pointer; text-align: center; color: var(--ink-soft); font-size: 14px; list-style-position: inside; }
+  details.spare summary:hover { color: var(--ink); }
+  details.spare[open] summary { margin-bottom: 20px; }
+  .fine { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 0; }
+
+  @media (max-width: 620px) {
+    .window { grid-template-columns: 1fr; }
+    .side { display: none; }
+  }
   @media (max-width: 520px) {
     .wrap { padding-top: 40px; }
     .tiles { gap: 12px; }
@@ -210,6 +247,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
         Download the pet
       </a>
+      <a class="btn" href="#install">How to install</a>
       <a class="btn" href="https://github.com/zdraveski/orca-pet-orca">
         View on GitHub
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>
@@ -217,72 +255,90 @@
     </div>
   </header>
 
-  <div class="notice loading" id="notice" role="status">Loading the orca…</div>
+  <div class="notice loading" id="notice" role="status">
+    <p>Loading the orca…</p>
+    <img src="media/moods.png" alt="" width="400" height="441">
+  </div>
 
   <div id="app" hidden>
-    <div class="toolbar">
-      <button class="btn" id="play" type="button" aria-keyshortcuts="Space">
-        <svg class="solid" id="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.5" height="11" rx="1"/><rect x="8.5" y="1.5" width="3.5" height="11" rx="1"/></svg>
-        <svg class="solid" id="icon-play" viewBox="0 0 14 14" aria-hidden="true" hidden><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.6-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg>
-        <span id="play-label">Pause</span>
-        <kbd aria-hidden="true">Space</kbd>
-      </button>
-      <fieldset class="seg">
-        <legend>Background</legend>
-        <span class="seg-options">
-          <input type="radio" name="bg" id="bg-ocean" value="ocean" checked><label for="bg-ocean">Ocean</label>
-          <input type="radio" name="bg" id="bg-dark" value="dark"><label for="bg-dark">Orca dark</label>
-          <input type="radio" name="bg" id="bg-light" value="light"><label for="bg-light">Orca light</label>
-          <input type="radio" name="bg" id="bg-checker" value="checker"><label for="bg-checker">Transparent</label>
-        </span>
-      </fieldset>
-      <span class="size-note" id="size-note">Shown at 180 px, the size Orca uses.</span>
-    </div>
-
     <main>
-      <figure class="hero" aria-labelledby="hero-state">
+      <figure class="hero" aria-label="An Orca app window where the orca reacts to an agent shipping a release">
         <div class="window">
-          <pre class="term" id="term" aria-hidden="true"></pre>
-          <div class="sprite pet" id="hero-pet" aria-hidden="true"></div>
-          <div class="statusbar" aria-hidden="true"><span id="status-agents"></span><span class="who">Orca</span></div>
+          <aside class="side" aria-hidden="true">
+            <p class="side-title">Agents</p>
+            <div class="agent focus"><span class="dot" id="release-dot"></span><b>release</b><span id="release-status"></span></div>
+            <div class="agent"><span class="dot"></span><b>checkout-tests</b><span>idle</span></div>
+            <div class="agent"><span class="dot"></span><b>docs-refresh</b><span>idle</span></div>
+          </aside>
+          <div class="pane" aria-hidden="true">
+            <pre class="term" id="term"></pre>
+            <div class="pet-stage" id="pet-stage"><div class="sprite" id="hero-pet"></div></div>
+            <div class="statusbar"><span id="status-agents"></span><span class="who">Orca</span></div>
+          </div>
         </div>
-        <figcaption class="hero-cap">
-          <span class="hero-state" id="hero-state">When nothing is running</span>
-          <ol class="steps" id="steps" aria-label="Session"></ol>
+        <figcaption>
+          <div class="hero-bar">
+            <p class="hero-state" id="hero-state" aria-live="off"></p>
+            <ol class="steps" id="steps" aria-label="Session steps"></ol>
+            <button class="btn btn-small" id="play" type="button" aria-keyshortcuts="Space">
+              <svg class="solid" id="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.5" height="11" rx="1"/><rect x="8.5" y="1.5" width="3.5" height="11" rx="1"/></svg>
+              <svg class="solid" id="icon-play" viewBox="0 0 14 14" aria-hidden="true" hidden><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.6-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg>
+              <span id="play-label">Pause</span>
+              <kbd aria-hidden="true">Space</kbd>
+            </button>
+          </div>
+          <p class="hero-hint">Hover the orca to make it breach. Drag it to make it porpoise.</p>
         </figcaption>
       </figure>
 
       <section aria-labelledby="h-states">
         <h2 id="h-states">Agent states</h2>
         <p class="section-note">The orca switches moods as your agents work.</p>
+        <div class="backdrop">
+          <fieldset class="seg">
+            <legend>Pet backdrop</legend>
+            <span class="seg-options">
+              <input type="radio" name="bg" id="bg-ocean" value="ocean" checked><label for="bg-ocean">Ocean</label>
+              <input type="radio" name="bg" id="bg-dark" value="dark"><label for="bg-dark">Orca dark</label>
+              <input type="radio" name="bg" id="bg-light" value="light"><label for="bg-light">Orca light</label>
+              <input type="radio" name="bg" id="bg-checker" value="checker"><label for="bg-checker">Transparent</label>
+            </span>
+          </fieldset>
+          <span class="size-note" id="size-note">Shown at 180 px, the size Orca uses.</span>
+        </div>
         <ul class="tiles" id="tiles-states"></ul>
       </section>
+
       <section aria-labelledby="h-moves">
         <h2 id="h-moves">Hover and drag</h2>
         <p class="section-note">How it moves when you play with it in Orca.</p>
         <ul class="tiles" id="tiles-moves"></ul>
       </section>
-      <section aria-labelledby="h-spare">
-        <h2 id="h-spare">Not used by Orca yet</h2>
-        <p class="section-note">These moods are in the bundle, ready if Orca starts using them.</p>
-        <ul class="tiles" id="tiles-spare"></ul>
+
+      <section class="install" id="install" aria-labelledby="h-install">
+        <h2 id="h-install">Install</h2>
+        <p class="section-note">Tested with Orca 1.4.305 on Windows.</p>
+        <ol>
+          <li>Download the pet and unzip it.</li>
+          <li>In Orca, open the pet picker and choose <strong>Select a .codex-pet bundle</strong>. Don't use <strong>Pet image</strong>: it shows the whole sheet as one still picture.</li>
+          <li>Select the <code>orca.codex-pet</code> folder inside the unzipped <code>orca-pet-orca-main</code> folder.</li>
+        </ol>
+        <p class="tip"><strong>Updating?</strong> Orca keeps its own copy of an imported pet. Remove the old one in the pet picker, then import the new folder.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+            Download the pet
+          </a>
+          <span>Want to tweak the art? See the <a href="https://github.com/zdraveski/orca-pet-orca#readme">README</a>.</span>
+        </div>
       </section>
+
+      <details class="spare">
+        <summary>2 bonus moods in the bundle that Orca doesn't use yet</summary>
+        <ul class="tiles" id="tiles-spare"></ul>
+      </details>
     </main>
   </div>
-
-  <footer>
-    <h2>Install</h2>
-    <ol>
-      <li>Download the pet and unzip it.</li>
-      <li>In Orca, open the pet picker and choose <strong>Select a .codex-pet bundle</strong>. Don't use <strong>Pet image</strong>: it shows the whole sheet as one still picture.</li>
-      <li>Select the <code>orca.codex-pet</code> folder.</li>
-    </ol>
-    <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
-      Download the pet
-    </a>
-    <p>Changed <code>orca.js</code>? Rebuild with <code>python make_pet.py orca.js</code> and reload this page. Details are in the <a href="https://github.com/zdraveski/orca-pet-orca#readme">README</a>.</p>
-  </footer>
 </div>
 
 <script src="preview-data.js"></script>
@@ -300,24 +356,27 @@
     failed: { group: "spare", when: "Failure mood", what: "Droops under a rain cloud", key: 4 },
     waving: { group: "spare", when: "Greeting mood", what: "Waves a flipper", key: 5 },
   };
-  // One short agent session, looped in the hero.
+  // One release, from work to shipped: the breach lands about 5 s in.
+  const TASK = '<b>$ claude "ship the release"</b>';
   const SESSION = [
-    { anim: "idle", ms: 4400, step: "Idle", agents: "No agents running", term: "<b>~/my-app</b>\nNo agents running." },
-    { anim: "running", ms: 4800, step: "Working", agents: "1 agent working", term: "<b>$ claude \"add tests for checkout\"</b>\nReading checkout.ts…\nEditing checkout.test.ts…" },
-    { anim: "review", ms: 3600, step: "Done", agents: "1 agent done", term: "<b>$ claude \"add tests for checkout\"</b>\nDone: 2 files changed, 14 tests pass." },
-    { anim: "idle", ms: 3000, step: "Idle", agents: "No agents running", term: "<b>~/my-app</b>\nNo agents running." },
-    { anim: "running", ms: 3600, step: "Working", agents: "1 agent working", term: "<b>$ claude \"ship the release\"</b>\nRunning the test suite…" },
-    { anim: "waiting", ms: 4400, step: "Needs you", agents: "1 agent needs you", term: "<b>$ claude \"ship the release\"</b>\nAllow git push to origin/main? (y/n)" },
+    { anim: "running", ms: 1900, step: "Working", agent: "working", agents: "1 agent working", term: `${TASK}\nRunning the test suite… 214 passed` },
+    { anim: "waiting", ms: 2400, step: "Needs you", agent: "needs you", agents: "1 agent needs you", term: `${TASK}\nRunning the test suite… 214 passed\nAllow git push to origin/main? (y/n)` },
+    { anim: "running", ms: 1100, step: "Pushing", agent: "working", agents: "1 agent working", term: `${TASK}\nRunning the test suite… 214 passed\nAllow git push to origin/main? (y/n) y\nPushing to origin/main…` },
+    { anim: "review", ms: 3800, step: "Shipped", agent: "done", agents: "1 agent done", term: `${TASK}\nRunning the test suite… 214 passed\nAllow git push to origin/main? (y/n) y\nPushed. Release v2.4.0 is live.` },
+    { anim: "idle", ms: 3400, step: "Idle", agent: "idle", agents: "No agents running", term: "<b>~/my-app</b>\nNo agents running." },
   ];
 
   const notice = document.getElementById("notice");
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
   const fail = (lead) => {
     notice.className = "notice";
     notice.setAttribute("role", "alert");
-    notice.innerHTML = `<p><strong>${lead}</strong> Open <code>preview.html</code> from the complete downloaded folder, or see the
-      <a href="https://zdraveski.github.io/orca-pet-orca/">online preview</a>.</p>
+    const recover = local
+      ? `Open <code>preview.html</code> from the complete downloaded folder, or see the <a href="https://zdraveski.github.io/orca-pet-orca/">online preview</a>.`
+      : `<a href="">Reload the page</a> to try again.`;
+    notice.innerHTML = `<p><strong>${lead}</strong> ${recover}</p>
       <img src="media/moods.png" alt="All nine orca moods" onerror="this.remove()">
-      <p class="hint">Building the pet yourself? Run <code>python make_pet.py orca.js</code>, then reload.</p>`;
+      ${local ? '<p class="hint">Building the pet yourself? Run <code>python make_pet.py orca.js</code>, then reload.</p>' : ""}`;
   };
 
   if (typeof PET_DATA === "undefined") {
@@ -331,7 +390,16 @@
   let fw = 0, fh = 0;
 
   const durationsOf = (a) => (a.frameDurationsMs && a.frameDurationsMs.length ? a.frameDurationsMs : [100]).map((d) => Math.max(16, d || 100));
+  const keyOf = (id, durs) => Math.min((MOODS[id] || {}).key || 0, durs.length - 1);
   const paint = (p) => { p.el.style.backgroundPosition = `${-p.i * fw}px ${-p.row * fh}px`; };
+
+  function setAnim(p, id) {
+    if (p.anim === id || !animations[id]) return;
+    const durs = durationsOf(animations[id]);
+    Object.assign(p, { anim: id, row: animations[id].row, durs, key: keyOf(id, durs), acc: 0 });
+    p.i = playing ? 0 : p.key;
+    paint(p);
+  }
 
   function measure() {
     const pet = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pet")) || 180;
@@ -348,11 +416,10 @@
   }
 
   function addPlayer(el, id, offset) {
-    const a = animations[id];
-    const durs = durationsOf(a);
-    const key = Math.min((MOODS[id] || {}).key || 0, durs.length - 1);
     el.style.backgroundImage = `url("${sheet}")`;
-    const p = { el, row: a.row, durs, key, i: playing ? 0 : key, acc: offset % durs[0] };
+    const p = { el, anim: null, acc: 0 };
+    setAnim(p, id);
+    p.acc = offset % p.durs[0];
     players.push(p);
     return p;
   }
@@ -361,7 +428,7 @@
     const groups = { states: "tiles-states", moves: "tiles-moves", spare: "tiles-spare" };
     const ids = [...Object.keys(MOODS).filter((id) => animations[id]), ...Object.keys(animations).filter((id) => !MOODS[id])];
     ids.forEach((id, n) => {
-      const m = MOODS[id] || { group: "spare", when: id, what: "", key: 0 };
+      const m = MOODS[id] || { group: "spare", when: id, what: "" };
       const li = document.createElement("li");
       li.className = "tile";
       li.innerHTML = `<figure><div class="stage"><div class="sprite" aria-hidden="true"></div></div>
@@ -375,26 +442,54 @@
     });
   }
 
-  // Hero session
+  // Hero: session plus hover and drag on the pet.
   const session = SESSION.filter((s) => animations[s.anim]);
   const steps = document.getElementById("steps");
-  const stepNames = [...new Set(session.map((s) => s.step))];
-  steps.innerHTML = stepNames.map((s) => `<li>${s}</li>`).join("");
-  let hero = null, segIndex = 0, segLeft = 0;
+  steps.innerHTML = session.map((s, i) => `<li><button type="button" data-seg="${i}">${s.step}</button></li>`).join("");
+  let hero = null, segIndex = 0, segLeft = 0, hovering = false, dragAnim = null;
+  const heroAnim = () => dragAnim || (hovering ? "jumping" : session[segIndex].anim);
+
   function showSegment(i) {
-    segIndex = i % session.length;
+    segIndex = (i + session.length) % session.length;
     const s = session[segIndex];
-    const a = animations[s.anim];
-    Object.assign(hero, { row: a.row, durs: durationsOf(a), i: 0, acc: 0 });
-    hero.key = Math.min(MOODS[s.anim].key, hero.durs.length - 1);
-    if (!playing) hero.i = hero.key;
     segLeft = s.ms;
-    paint(hero);
+    setAnim(hero, heroAnim());
     document.getElementById("term").innerHTML = s.term;
     document.getElementById("status-agents").textContent = s.agents;
-    document.getElementById("hero-state").textContent = MOODS[s.anim].when;
-    [...steps.children].forEach((li) => li.classList.toggle("on", li.textContent === s.step));
+    document.getElementById("release-dot").dataset.s = s.agent;
+    document.getElementById("release-status").textContent = s.agent;
+    const m = MOODS[s.anim];
+    document.getElementById("hero-state").innerHTML = `${m.when}<small>${m.what}</small>`;
+    steps.querySelectorAll("button").forEach((b) => {
+      if (Number(b.dataset.seg) === segIndex) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
   }
+  steps.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-seg]");
+    if (b) showSegment(Number(b.dataset.seg));
+  });
+
+  const stage = document.getElementById("pet-stage");
+  let dragX = 0, lastX = 0, dragging = false;
+  stage.addEventListener("pointerenter", () => { hovering = true; setAnim(hero, heroAnim()); });
+  stage.addEventListener("pointerleave", () => { hovering = false; if (!dragging) setAnim(hero, heroAnim()); });
+  stage.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    if (Math.abs(dx) < 2) return;
+    lastX = e.clientX;
+    const pane = stage.parentElement;
+    const min = -(pane.clientWidth - stage.offsetWidth - 28);
+    dragX = Math.max(min, Math.min(0, dragX + dx));
+    stage.style.transform = `translateX(${dragX}px)`;
+    dragAnim = dx > 0 ? "running-right" : "running-left";
+    setAnim(hero, heroAnim());
+  });
+  const endDrag = () => { dragging = false; dragAnim = null; setAnim(hero, heroAnim()); };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
 
   let last = 0, raf = 0;
   function tick(now) {
@@ -415,15 +510,18 @@
   function setPlaying(on) {
     playing = on;
     document.getElementById("play-label").textContent = on ? "Pause" : "Play";
-    document.getElementById("icon-pause").hidden = !on;
-    document.getElementById("icon-play").hidden = on;
+    // SVG elements have no .hidden property; toggle the attribute itself.
+    document.getElementById("icon-pause").toggleAttribute("hidden", !on);
+    document.getElementById("icon-play").toggleAttribute("hidden", on);
     cancelAnimationFrame(raf);
     if (on) { last = 0; raf = requestAnimationFrame(tick); }
     else for (const p of players) { p.i = p.key; p.acc = 0; paint(p); }
   }
   btn.addEventListener("click", () => setPlaying(!playing));
   document.addEventListener("keydown", (e) => {
-    if (e.code === "Space" && e.target === document.body) { e.preventDefault(); setPlaying(!playing); }
+    if (e.code !== "Space" || e.target.closest("input, button, a, select, textarea, summary")) return;
+    e.preventDefault();
+    setPlaying(!playing);
   });
   reduce.addEventListener("change", (e) => setPlaying(!e.matches));
 
