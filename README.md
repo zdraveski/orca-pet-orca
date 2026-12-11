@@ -117,10 +117,6 @@ python make_media.py
 
 It needs Pillow and the same `CHROME`. Labels use Segoe UI, Arial or DejaVu Sans; set `FONT` to a `.ttf` file to use another.
 
-## License
-
-[MIT](LICENSE).
-
 ### Repository layout
 
 | Path | What it is |
@@ -128,6 +124,7 @@ It needs Pillow and the same `CHROME`. Labels use Segoe UI, Arial or DejaVu Sans
 | `orca.codex-pet/` | The pet bundle you import into Orca |
 | `orca.js` | The art and animations, drawn as SVG in code |
 | `make_pet.py` | Renders `orca.js` into the bundle |
+| `make_media.py` | Redraws the images in `media/` from the sheet |
 | `preview.html` | The preview page, also published as the live preview |
 | `media/` | README images and the preview page's font |
 

@@ -101,6 +101,7 @@ def main():
                 img.paste(flat(frame(name, k), (192, 208)), (0, 30))
                 frames.append(img)
                 durations.append(a["frameDurationsMs"][k])
+    # A GIF counts time in 10 ms steps, so running's 95 ms frames play at 90 ms here.
     frames[0].save(os.path.join(MEDIA, "preview.gif"), save_all=True, append_images=frames[1:],
                    duration=durations, loop=0, optimize=True)
 
