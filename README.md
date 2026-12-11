@@ -45,7 +45,7 @@ Requires the Orca desktop app. Tested with Orca 1.4.305 on Windows.
 | `idle` | Nothing is running | Rests at the surface, breathes slowly and blows a spout |
 | `waiting` | An agent is blocked and needs you | Spy-hops and peeks around |
 | `running` | An agent is working | Porpoises fast, throwing spray |
-| `review` | An agent has finished | Breaches into the air, shedding droplets |
+| `review` | An agent has finished | Rests at the surface, then leaps clear with sparkles and splashes back in |
 | `jumping` | You hover over the pet | A full breach with a splash |
 | `running-right`<br>`running-left` | You drag the pet | Porpoises along the surface |
 | `failed` | *Not used by Orca yet* | Droops its fin under a small rain cloud |
@@ -74,7 +74,7 @@ Remove the old pet first, then import the new folder.
 | `spritesheet.webp` | 12 columns × 9 rows of 384×416 frames, one row per animation |
 | `pet.json` | Frame size, frame counts and per-frame timings for each animation |
 
-The frames are twice Codex's default 192×208. Orca scales pets with pixelated rendering, and the larger frames keep the smooth art crisp at the default 180 px size.
+The frames are twice Codex's default 192×208, so the art stays crisp at every pet size Orca offers, up to 360 px. The copy proposed for Orca's built-in pets is halved to 192×208 frames to keep the app small: it is sharp up to about 192 px and turns slightly blocky above that, because Orca scales pets with pixelated rendering.
 
 ### Rebuild
 
@@ -92,6 +92,8 @@ Then build:
 pip install pillow
 python make_pet.py orca.js
 ```
+
+If the build says Chrome wrote no screenshot, point `CHROME` at Playwright's `chrome-headless-shell` instead, which `npx playwright install chromium-headless-shell` downloads.
 
 This writes `orca.codex-pet/` and `preview-data.js`. Open `preview.html` to check every animation at Orca's real size.
 

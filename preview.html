@@ -372,14 +372,14 @@
     idle: { group: "states", when: "When nothing is running", what: "Rests and blows a spout", key: 6 },
     waiting: { group: "states", when: "When an agent needs you", what: "Spy-hops and peeks around", key: 3 },
     running: { group: "states", when: "While an agent works", what: "Porpoises with heavy spray", key: 3 },
-    review: { group: "states", when: "When an agent finishes", what: "Breaches with droplets", key: 2 },
+    review: { group: "states", when: "When an agent finishes", what: "Rests, then leaps clear with sparkles", key: 6 },
     jumping: { group: "moves", when: "On hover", what: "Full breach", key: 3 },
     "running-right": { group: "moves", when: "Dragged right", what: "Porpoises to the right", key: 2 },
     "running-left": { group: "moves", when: "Dragged left", what: "Porpoises to the left", key: 2 },
     failed: { group: "spare", when: "Failure mood", what: "Droops under a rain cloud", key: 4 },
     waving: { group: "spare", when: "Greeting mood", what: "Waves a flipper", key: 5 },
   };
-  // One release, from work to shipped: the breach lands about 5 s in.
+  // One release, from work to shipped: review starts 5.4 s in, and after a short rest the whale leaps at about 7 s.
   const TASK = '<b>$ claude "ship the release"</b>';
   const SESSION = [
     { anim: "running", ms: 1900, step: "Working", agent: "working", agents: "1 agent working", term: `${TASK}\nRunning the test suite… 214 passed` },

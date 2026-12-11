@@ -9,8 +9,10 @@ Set CHROME to the Chrome or Chromium binary if it is not at the Windows default.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 from PIL import Image
 
@@ -39,16 +41,22 @@ def main(script):
         f.write('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;'
                 f'overflow:hidden}}svg{{display:block}}</style><body><script src="{script}"></script>')
     png = os.path.join(HERE, "_sheet.png")
+    # own profile, so a Chrome that is already open cannot take over the call
+    profile = tempfile.mkdtemp(prefix="make_pet-")
     try:
-        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+        subprocess.run([CHROME, "--headless=new", f"--user-data-dir={profile}", "--disable-gpu", "--hide-scrollbars",
                         "--force-device-scale-factor=1", "--default-background-color=00000000",
                         f"--window-size={width},{height}", f"--screenshot={png}",
-                        "file:///" + html.replace("\\", "/")], check=True, capture_output=True)
+                        "file:///" + html.replace("\\", "/")], check=True, capture_output=True, timeout=300)
+        if not os.path.exists(png):
+            sys.exit(f"{CHROME} wrote no screenshot. Set CHROME to chrome-headless-shell (see README, Rebuild).")
         im = Image.open(png).convert("RGBA")
         im.load()
     finally:
         os.remove(html)
-    os.remove(png)
+        if os.path.exists(png):
+            os.remove(png)
+        shutil.rmtree(profile, ignore_errors=True)
     assert im.size == (width, height), im.size
 
     os.makedirs(out_dir, exist_ok=True)
