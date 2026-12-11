@@ -7,9 +7,7 @@
 <p align="center"><strong>Breaches when your agents ship.</strong></p>
 
 <p align="center">
-  A realistic killer whale pet for the <a href="https://github.com/stablyai/orca">Orca</a> app.<br>
-  It spouts while you're idle, porpoises while an agent works,<br>
-  breaches when the work is done, and spy-hops when an agent needs you.
+  A realistic killer whale pet for the <a href="https://github.com/stablyai/orca">Orca</a> app. It spouts when nothing is running, porpoises while an agent works, breaches when the work is done and spy-hops when an agent needs&nbsp;you.
 </p>
 
 <p align="center">
@@ -24,6 +22,8 @@
 
 ## Install
 
+Requires the Orca desktop app. Tested with Orca 1.4.305 on Windows.
+
 1. **[Download the pet](https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip)** and unzip it.
 2. In the Orca app, open the pet picker and choose **Select a .codex-pet bundle**.
 3. Select the `orca.codex-pet` folder.
@@ -34,12 +34,10 @@
 > [!TIP]
 > **Updating?** Orca keeps its own copy of an imported pet. Remove the old one in the pet picker, then import the new folder.
 
-Tested with Orca 1.4.305 on Windows.
-
 ## Moods
 
 <p align="center">
-  <img src="media/moods.png" alt="One frame of each of the nine moods" width="560">
+  <img src="media/moods.png" alt="One frame of each of the nine moods" width="440">
 </p>
 
 | Animation | When Orca plays it | What the orca does |
@@ -80,20 +78,22 @@ The frames are twice Codex's default 192×208. Orca scales pets with pixelated r
 
 ### Rebuild
 
-The art is SVG drawn by code in `orca.js`, so every pose, color and timing can be changed there. Rebuilding needs Chrome or Chromium, Node, and Python 3 with Pillow.
+The art is SVG drawn by code in `orca.js`, so every pose, color and timing can be changed there. Rebuilding needs Chrome or Chromium, Node and Python 3 with Pillow.
+
+On macOS or Linux, first point `CHROME` at your browser:
+
+```bash
+export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+Then build:
 
 ```bash
 pip install pillow
 python make_pet.py orca.js
 ```
 
-This renders the sheet with headless Chrome and writes `orca.codex-pet/` and `preview-data.js`. Open `preview.html` to check every animation at Orca's real size.
-
-On macOS or Linux, point `CHROME` at your browser first:
-
-```bash
-export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-```
+This writes `orca.codex-pet/` and `preview-data.js`. Open `preview.html` to check every animation at Orca's real size.
 
 ### Repository layout
 
