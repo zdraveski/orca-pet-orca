@@ -1,4 +1,6 @@
-# Orca the Orca 🐋
+# Orca 🐋
+
+**Breaches when your agents ship.**
 
 A realistic killer whale pet for [Orca](https://github.com/stablyai/orca). It reacts to what your agents are doing: it rests and blows spouts while idle, porpoises while an agent works, breaches when work is done, and spy-hops when an agent needs you.
 
