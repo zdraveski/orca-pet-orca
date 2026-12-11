@@ -158,7 +158,8 @@
     background: repeating-conic-gradient(#cfd6dd 0 25%, #f3f5f7 0 50%) 0 0 / 16px 16px;
   }
   .hero-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 16px; }
-  .hero-state { margin: 0; font: 600 1.05rem/1.3 var(--text); }
+  .hero-state { margin: 0; flex: 0 0 15rem; font: 600 1.05rem/1.3 var(--text); }
+  @media (max-width: 620px) { .hero-state { flex-basis: 100%; } }
   .hero-state small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); }
   .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .steps button {
@@ -222,6 +223,12 @@
   details.spare[open] summary { margin-bottom: 20px; }
   .fine { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 0; }
 
+  .finale { text-align: center; margin: 56px auto 64px; }
+  .finale-stage { margin: 0 auto 20px; }
+  .finale h2 { color: var(--spray); margin-bottom: 20px; }
+  .site-foot { max-width: 760px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-soft); font-size: 13px; }
+  .site-foot p { margin: 0 0 6px; }
+
   @media (max-width: 620px) {
     .window { grid-template-columns: 1fr; }
     .side { display: none; }
@@ -241,9 +248,9 @@
   <header>
     <h1>Orca</h1>
     <p class="slogan">Breaches when your agents ship.</p>
-    <p class="lead">A realistic killer whale pet for the Orca app. It reacts to what your agents are doing.</p>
+    <p class="lead">A realistic killer whale pet for the <a href="https://github.com/stablyai/orca">Orca app</a>. It reacts to what your agents are doing.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip">
+      <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/releases/latest/download/orca.codex-pet.zip">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
         Download the pet
       </a>
@@ -260,8 +267,8 @@
     <img src="media/moods.png" alt="" width="400" height="441">
   </div>
 
-  <div id="app" hidden>
-    <main>
+  <main>
+    <div id="app" hidden>
       <figure class="hero" aria-label="An Orca app window where the orca reacts to an agent shipping a release">
         <div class="window">
           <aside class="side" aria-hidden="true">
@@ -280,11 +287,11 @@
           <div class="hero-bar">
             <p class="hero-state" id="hero-state" aria-live="off"></p>
             <ol class="steps" id="steps" aria-label="Session steps"></ol>
-            <button class="btn btn-small" id="play" type="button" aria-keyshortcuts="Space">
+            <button class="btn btn-small" id="play" type="button" aria-keyshortcuts="K">
               <svg class="solid" id="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.5" height="11" rx="1"/><rect x="8.5" y="1.5" width="3.5" height="11" rx="1"/></svg>
               <svg class="solid" id="icon-play" viewBox="0 0 14 14" aria-hidden="true" hidden><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.6-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg>
               <span id="play-label">Pause</span>
-              <kbd aria-hidden="true">Space</kbd>
+              <kbd aria-hidden="true">K</kbd>
             </button>
           </div>
           <p class="hero-hint">Hover the orca to make it breach. Drag it to make it porpoise.</p>
@@ -314,31 +321,47 @@
         <p class="section-note">How it moves when you play with it in Orca.</p>
         <ul class="tiles" id="tiles-moves"></ul>
       </section>
+    </div>
 
-      <section class="install" id="install" aria-labelledby="h-install">
-        <h2 id="h-install">Install</h2>
-        <p class="section-note">Tested with Orca 1.4.305 on Windows.</p>
-        <ol>
-          <li>Download the pet and unzip it.</li>
-          <li>In Orca, open the pet picker and choose <strong>Select a .codex-pet bundle</strong>. Don't use <strong>Pet image</strong>: it shows the whole sheet as one still picture.</li>
-          <li>Select the <code>orca.codex-pet</code> folder inside the unzipped <code>orca-pet-orca-main</code> folder.</li>
-        </ol>
-        <p class="tip"><strong>Updating?</strong> Orca keeps its own copy of an imported pet. Remove the old one in the pet picker, then import the new folder.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
-            Download the pet
-          </a>
-          <span>Want to tweak the art? See the <a href="https://github.com/zdraveski/orca-pet-orca#readme">README</a>.</span>
-        </div>
-      </section>
+    <section class="install" id="install" aria-labelledby="h-install">
+      <h2 id="h-install">Install</h2>
+      <p class="section-note">Requires the <a href="https://github.com/stablyai/orca">Orca desktop app</a>. Tested with Orca 1.4.305 on Windows.</p>
+      <ol>
+        <li>Download the pet (<code>orca.codex-pet.zip</code>, 1.3 MB) and unzip it.</li>
+        <li>In Orca, open the pet picker and choose <strong>Select a .codex-pet bundle</strong>. Don't use <strong>Pet image</strong>: it shows the whole sheet as one still picture.</li>
+        <li>Select the unzipped <code>orca.codex-pet</code> folder.</li>
+      </ol>
+      <p class="tip"><strong>Updating?</strong> Orca keeps its own copy of an imported pet. Remove the old one in the pet picker, then import the new folder.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/releases/latest/download/orca.codex-pet.zip">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+          Download the pet
+        </a>
+        <span>Want to tweak the art? See the <a href="https://github.com/zdraveski/orca-pet-orca#readme">README</a>.</span>
+      </div>
+    </section>
 
+    <div id="app-late" hidden>
       <details class="spare">
-        <summary>2 bonus moods in the bundle that Orca doesn't use yet</summary>
+        <summary>2 extra moods in the bundle. Orca doesn't play them.</summary>
         <ul class="tiles" id="tiles-spare"></ul>
       </details>
-    </main>
-  </div>
+
+      <section class="finale" aria-labelledby="h-finale">
+        <div class="stage finale-stage"><div class="sprite" id="finale-pet" aria-hidden="true"></div></div>
+        <h2 id="h-finale">Breaches when your agents ship.</h2>
+        <a class="btn btn-primary" href="https://github.com/zdraveski/orca-pet-orca/releases/latest/download/orca.codex-pet.zip">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+          Download the pet
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>MIT licensed · Art drawn in code · A pet for the <a href="https://github.com/stablyai/orca">Orca app</a></p>
+    <p>Proposed as a built-in pet in <a href="https://github.com/stablyai/orca/pull/64252">stablyai/orca#64252</a> · <a href="https://github.com/zdraveski/orca-pet-orca">Source on GitHub</a></p>
+  </footer>
 </div>
 
 <script src="preview-data.js"></script>
@@ -452,7 +475,9 @@
   function showSegment(i) {
     segIndex = (i + session.length) % session.length;
     const s = session[segIndex];
-    segLeft = s.ms;
+    // End on a whole animation cycle so no move is cut mid-air.
+    const cycle = durationsOf(animations[s.anim]).reduce((a, b) => a + b, 0);
+    segLeft = Math.max(1, Math.round(s.ms / cycle)) * cycle;
     setAnim(hero, heroAnim());
     document.getElementById("term").innerHTML = s.term;
     document.getElementById("status-agents").textContent = s.agents;
@@ -519,7 +544,7 @@
   }
   btn.addEventListener("click", () => setPlaying(!playing));
   document.addEventListener("keydown", (e) => {
-    if (e.code !== "Space" || e.target.closest("input, button, a, select, textarea, summary")) return;
+    if (e.key.toLowerCase() !== "k" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, select, textarea")) return;
     e.preventDefault();
     setPlaying(!playing);
   });
@@ -537,8 +562,10 @@
   img.onload = () => {
     notice.hidden = true;
     document.getElementById("app").hidden = false;
+    document.getElementById("app-late").hidden = false;
     hero = addPlayer(document.getElementById("hero-pet"), session[0].anim, 0);
     buildTiles();
+    addPlayer(document.getElementById("finale-pet"), "review", 0);
     measure();
     showSegment(0);
     setPlaying(playing);

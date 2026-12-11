@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://zdraveski.github.io/orca-pet-orca/"><strong>Live preview</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip"><strong>Download</strong></a>
+  <a href="https://github.com/zdraveski/orca-pet-orca/releases/latest/download/orca.codex-pet.zip"><strong>Download</strong></a>
   &nbsp;·&nbsp;
   <a href="#install"><strong>Install</strong></a>
 </p>
@@ -24,9 +24,9 @@
 
 Requires the Orca desktop app. Tested with Orca 1.4.305 on Windows.
 
-1. **[Download the pet](https://github.com/zdraveski/orca-pet-orca/archive/refs/heads/main.zip)** and unzip it.
+1. **[Download the pet](https://github.com/zdraveski/orca-pet-orca/releases/latest/download/orca.codex-pet.zip)** (`orca.codex-pet.zip`, 1.3 MB) and unzip it.
 2. In the Orca app, open the pet picker and choose **Select a .codex-pet bundle**.
-3. Select the `orca.codex-pet` folder.
+3. Select the unzipped `orca.codex-pet` folder.
 
 > [!IMPORTANT]
 > Use **Select a .codex-pet bundle**, not **Pet image**. Pet image shows the whole sprite sheet as one still picture.
