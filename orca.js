@@ -290,45 +290,22 @@ const waiting = range(12).map((i) => {
   return scene(o, { ph, ripple: i / 12 });
 });
 
-// review: rest at the surface with a few twinkles, dip the nose and lift the tail, then a low forward
-// leap with sparkles, splash back in and resurface.
-// Lower and longer than the hover breach. Each splash plays out to its end (t past 1.2) and its
-// rings fade out, so nothing is cut off when the loop wraps to the rest pose.
-// [x, y, rot, fluke, pecN, launch splash t, re-entry splash t, sparkle strength]
-const reviewKeys = [
-  [200, WL - 4, -6, 10, 22, null, null, 0.45],
-  [198, WL + 2, 8, 22, 32, null, null, 0.3],
-  [204, 362, 20, 18, 30, null, null, 0],
-  [184, 372, -48, -12, 10, 0.12, null, 0],
-  [192, 300, -54, 16, 20, 0.42, null, 0.3],
-  [206, 246, -34, 10, 30, 0.74, null, 0.7],
-  [224, 228, -6, -6, 38, 1.05, null, 1],
-  [242, 248, 22, -14, 44, 1.22, null, 0.7],
-  [252, 304, 40, -10, -10, null, 0.14, 0.3],
-  [252, 372, 50, 8, -10, null, 0.52, 0],
-  [222, 352, 8, 14, 18, null, 0.94, 0],
-  [206, WL + 1, -3, 2, 24, null, 1.22, 0],
-];
-const review = reviewKeys.map(([x, y, rot, fluke, pecN, launch, entry, spark], i) => {
-  const p = i / 12 * TAU;
-  const o = { x, y, rot, s: 0.95, fluke, pecN };
-  const fx = [];
-  if (launch !== null) fx.push(water.splash(188, launch, 1, 5, -10));
-  if (entry !== null) fx.push(water.splash(252, entry, 1.1, 17, 10));
-  const sparks = [[-60, -70], [70, -86], [130, -30], [-150, -40], [20, 60]];
-  sparks.forEach(([lx, ly], j) => {
-    const tw = spark * (0.55 + 0.45 * Math.sin(i * 1.9 + j * 2.3));
-    if (tw > 0.2) {
-      const [gx, gy] = tp({ x, y, rot: 0, s: 1 }, [lx, ly]);
-      const sc = 0.7 + 0.9 * tw, m = 9 * sc + 4; // big enough to read at Orca's 60 px minimum
-      if (gx < m || gx > FW - m || gy < m) return; // a sparkle never touches the frame edge
-      fx.push(water.glint(gx, gy, sc));
-    }
+const review = range(10).map((i) => {
+  const p = i / 10 * TAU;
+  const o = { x: 200, y: 172 + 10 * Math.sin(p), rot: -30 + 12 * Math.sin(p), s: 0.85, fluke: 15 * Math.sin(p * 2), pecN: 20 * Math.sin(p) };
+  const fx = [water.splash(196, 0.35 + 0.5 * (i / 10), 1.2, 5 + (i % 3), 0)];
+  const r = rng(40 + i);
+  for (let j = 0; j < 8; j++) {
+    const [dx0, dy0] = tp(o, [-120 + j * 32, 30]);
+    const fall = ((i / 10) * 60 + j * 23) % 90;
+    fx.push(`<ellipse cx="${f(dx0 + r() * 6)}" cy="${f(dy0 + 10 + fall)}" rx="1.8" ry="3" fill="#fff" stroke="#9fd0f2" stroke-width=".7" opacity="${f(0.9 - fall / 110)}"/>`);
+  }
+  const g = [[124, 120], [286, 96], [250, 250], [96, 220]];
+  g.forEach(([gx, gy], j) => {
+    const tw = Math.max(0, Math.sin(p * 2 + j * 1.7));
+    if (tw > 0.15) fx.push(water.glint(gx, gy, 0.5 + 0.6 * tw));
   });
-  const launchFade = [1, 1, 0.7, 0.4, 0.15], entryFade = [1, 0.55, 0.2];
-  const rings = i >= 9 ? [[252, (i - 9) / 4, 1, entryFade[i - 9]]]
-    : i >= 3 && i <= 7 ? [[188, (i - 3) / 5, 0.9, launchFade[i - 3]]] : [];
-  return scene(o, { ph: p, ripple: i / 12, rk: 0.85, ringsAt: rings, fx, reflect: y < WL - 30 ? [x, 56] : null });
+  return scene(o, { ph: p, ringsAt: [[196, (i / 10) % 1, 1.1]], fx, reflect: [200, 70] });
 });
 
 const ms = (n, v) => Array(n).fill(v);
@@ -342,7 +319,7 @@ const ANIMS = [
   // waiting holds frames 3 and 9, where it looks furthest to each side, so it reads as peeking
   ['waiting', waiting, [160, 170, 190, 420, 190, 170, 160, 170, 190, 420, 190, 170]],
   ['running', working, ms(10, 95)],
-  ['review', review, [900, 450, 150, 110, 100, 110, 150, 110, 100, 120, 170, 320]],
+  ['review', review, ms(10, 110)],
 ];
 
 function sheet() {

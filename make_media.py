@@ -34,7 +34,7 @@ FONTS = [
 ]
 
 # The moods grid, left to right and top to bottom, with the still each one shows.
-GRID = [("idle", 6), ("waiting", 3), ("running", 3), ("review", 6), ("jumping", 3),
+GRID = [("idle", 6), ("waiting", 3), ("running", 3), ("review", 2), ("jumping", 3),
         ("running-right", 2), ("running-left", 2), ("failed", 4), ("waving", 5)]
 # The GIF plays each mood this many times, in this order.
 TOUR = [("idle", 1), ("waiting", 1), ("running", 2), ("review", 1), ("jumping", 2),
@@ -108,7 +108,7 @@ def main():
     # social.png: the card shown when the page is shared, drawn by Chrome so it can use the page's own font
     work = tempfile.mkdtemp(prefix="make_media-")
     try:
-        frame("review", 6).save(os.path.join(work, "whale.png"))
+        frame("review", 2).save(os.path.join(work, "whale.png"))
         fonts = os.path.join(MEDIA, "fonts", "young-serif-400-latin.woff2").replace("\\", "/")
         with open(os.path.join(work, "social.html"), "w", encoding="utf-8") as f:
             f.write(f"""<!doctype html><meta charset="utf-8"><style>
