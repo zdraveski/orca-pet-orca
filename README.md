@@ -74,6 +74,18 @@ Remove the old pet first, then import the new folder.
 | `spritesheet.webp` | 12 columns × 9 rows of 384×416 frames, one row per animation |
 | `pet.json` | Frame size, frame counts and per-frame timings for each animation |
 
+| Row | Animation | Frames | One loop |
+| --- | --- | --- | --- |
+| 0 | `idle` | 12 | 5.5 s |
+| 1 | `running-right` | 8 | 0.72 s |
+| 2 | `running-left` | 8 | 0.72 s |
+| 3 | `waving` | 8 | 0.88 s |
+| 4 | `jumping` | 8 | 0.96 s |
+| 5 | `failed` | 12 | 1.8 s |
+| 6 | `waiting` | 12 | 2.6 s, with a pause on each peek |
+| 7 | `running` | 10 | 0.95 s |
+| 8 | `review` | 12 | 2.8 s, with a pause at the start |
+
 The frames are twice Codex's default 192×208, so the art stays crisp at every pet size Orca offers, up to 360 px. The copy proposed for Orca's built-in pets is halved to 192×208 frames to keep the app small: it is sharp up to about 192 px and turns slightly blocky above that, because Orca scales pets with pixelated rendering.
 
 ### Rebuild
@@ -96,6 +108,18 @@ python make_pet.py orca.js
 If the build says Chrome wrote no screenshot, point `CHROME` at Playwright's `chrome-headless-shell` instead, which `npx playwright install chromium-headless-shell` downloads.
 
 This writes `orca.codex-pet/` and `preview-data.js`. Open `preview.html` to check every animation at Orca's real size.
+
+Then redraw the images in `media/` (the moods grid, the animated preview at the top and the card shown when the page is shared) from the new sheet:
+
+```bash
+python make_media.py
+```
+
+It needs Pillow and the same `CHROME`. Labels use Segoe UI, Arial or DejaVu Sans; set `FONT` to a `.ttf` file to use another.
+
+## License
+
+[MIT](LICENSE).
 
 ### Repository layout
 
