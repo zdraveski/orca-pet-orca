@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crusader Pet Preview</title>
+<style>
+  :root { --bg: #11141b; --tile: #1b202b; --ink: #d7dce5; --dim: #7d8696; }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--ink);
+         font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .tile { background: var(--tile); border-radius: 10px; padding: 12px; text-align: center; }
+  .sprite { margin: 0 auto 8px; image-rendering: pixelated; background-repeat: no-repeat; }
+</style>
+</head>
+<body>
+<h1>Crusader</h1>
+<p>Each animation at Orca's default 180px pet size, with Orca's pixelated scaling.</p>
+<div class="grid" id="grid"></div>
+<script src="preview-data.js"></script>
+<script>
+const { frame, columns, rows, animations, sheet, name } = PET_DATA;
+document.querySelector("h1").textContent = name;
+document.title = name + " Pet Preview";
+const MAX = 180;
+const k = Math.min(MAX / frame.width, MAX / frame.height);
+const fw = frame.width * k, fh = frame.height * k;
+function animate(el, row, durs) {
+  let i = 0;
+  const step = () => {
+    el.style.backgroundPosition = `${-i * fw}px ${-row * fh}px`;
+    const d = durs[i];
+    i = (i + 1) % durs.length;
+    setTimeout(step, d);
+  };
+  step();
+}
+const grid = document.getElementById("grid");
+for (const [name, a] of Object.entries(animations)) {
+  const tile = document.createElement("div");
+  tile.className = "tile";
+  const sp = document.createElement("div");
+  sp.className = "sprite";
+  Object.assign(sp.style, { width: fw + "px", height: fh + "px", backgroundImage: `url("${sheet}")`,
+    backgroundSize: `${columns * fw}px ${rows * fh}px` });
+  tile.append(sp, Object.assign(document.createElement("div"), { textContent: name }));
+  grid.append(tile);
+  animate(sp, a.row, a.frameDurationsMs);
+}
+</script>
+</body>
+</html>
