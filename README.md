@@ -2,7 +2,7 @@
   <img src="media/preview.gif" alt="The orca pet cycling through its moods" width="192">
 </p>
 
-<h1 align="center">Orca 🐋</h1>
+<h1 align="center">Orca Pet 🐋</h1>
 
 <p align="center"><strong>Breaches when your agents ship.</strong></p>
 

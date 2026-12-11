@@ -2,7 +2,7 @@
 // Frames are 384x416. ANIMS (name, frames, durations) is the single source for pet.json.
 
 const FW = 384, FH = 416, SCALE = 1, COLS = 12;
-const PET = { id: 'orca', displayName: 'Orca', description: 'A killer whale that spy-hops, breaches and blows spouts.' };
+const PET = { id: 'orca', displayName: 'Orca Pet', description: 'A killer whale that spy-hops, breaches and blows spouts.' };
 const WL = 338; // waterline
 const TAU = Math.PI * 2;
 const f = (n) => +(+n).toFixed(2);

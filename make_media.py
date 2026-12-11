@@ -117,11 +117,11 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
 body{{position:relative;font-family:"Young Serif",Georgia,serif;color:#e7f2f9;
 background:radial-gradient(90% 620px at 72% 0,rgba(127,214,255,.2),transparent 70%),linear-gradient(180deg,#0a3550,#06283d 40%,#020d16)}}
 .t{{position:absolute;left:84px;top:150px;width:560px}}
-h1{{margin:0;font-weight:400;font-size:176px;line-height:1}}
+h1{{margin:0;font-weight:400;font-size:132px;line-height:1.1;white-space:nowrap}}
 p{{margin:18px 0 0;font-size:54px;line-height:1.15;color:#7fd6ff}}
 small{{display:block;margin-top:26px;font:28px/1.3 "Segoe UI",system-ui,sans-serif;color:#a6c3d6}}
 img{{position:absolute;right:40px;top:50px;width:530px;height:574px}}
-</style><body><div class="t"><h1>Orca</h1><p>Breaches when your agents ship.</p><small>A killer whale pet for the Orca app</small></div>
+</style><body><div class="t"><h1>Orca Pet</h1><p>Breaches when your agents ship.</p><small>A killer whale pet for the Orca app</small></div>
 <img src="whale.png">""")
         shot = os.path.join(work, "social-shot.png")
         screenshot(os.path.join(work, "social.html"), shot, 1200, 630)

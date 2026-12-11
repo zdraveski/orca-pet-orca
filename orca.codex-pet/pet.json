@@ -1,6 +1,6 @@
 {
   "id": "orca",
-  "displayName": "Orca",
+  "displayName": "Orca Pet",
   "description": "A killer whale that spy-hops, breaches and blows spouts.",
   "spritesheetPath": "spritesheet.webp",
   "frame": {
