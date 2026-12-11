@@ -2,6 +2,8 @@
 
 A realistic killer whale pet for [Orca](https://github.com/stablyai/orca). It reacts to what your agents are doing: it rests and blows spouts while idle, spy-hops while waiting, breaches when work is done, and droops under a rain cloud when something fails.
 
+**[Live preview →](https://zdraveski.github.io/orca-pet-orca/)** See every mood animate at the size Orca uses.
+
 <p align="center"><img src="media/preview.gif" alt="The orca pet cycling through its moods" width="192"></p>
 
 ## Moods
