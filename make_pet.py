@@ -43,6 +43,8 @@ def main(script):
     png = os.path.join(HERE, "_sheet.png")
     # own profile, so a Chrome that is already open cannot take over the call
     profile = tempfile.mkdtemp(prefix="make_pet-")
+    if os.path.exists(png):  # a stale screenshot must not pass for this run's
+        os.remove(png)
     try:
         subprocess.run([CHROME, "--headless=new", f"--user-data-dir={profile}", "--disable-gpu", "--hide-scrollbars",
                         "--force-device-scale-factor=1", "--default-background-color=00000000",
@@ -57,6 +59,8 @@ def main(script):
         if os.path.exists(png):
             os.remove(png)
         shutil.rmtree(profile, ignore_errors=True)
+        if os.path.exists(profile):
+            print(f"Could not delete the Chrome profile {profile}; remove it by hand.", file=sys.stderr)
     assert im.size == (width, height), im.size
 
     os.makedirs(out_dir, exist_ok=True)
