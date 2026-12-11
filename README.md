@@ -1,6 +1,6 @@
 # Orca the Orca 🐋
 
-A realistic killer whale pet for [Orca](https://github.com/stablyai/orca). It reacts to what your agents are doing: it rests and blows spouts while idle, spy-hops while waiting, breaches when work is done, and droops under a rain cloud when something fails.
+A realistic killer whale pet for [Orca](https://github.com/stablyai/orca). It reacts to what your agents are doing: it rests and blows spouts while idle, porpoises while an agent works, breaches when work is done, and spy-hops when an agent needs you.
 
 **[Live preview →](https://zdraveski.github.io/orca-pet-orca/)** See every mood animate at the size Orca uses.
 
@@ -10,16 +10,16 @@ A realistic killer whale pet for [Orca](https://github.com/stablyai/orca). It re
 
 <p align="center"><img src="media/moods.png" alt="One frame of each of the nine moods" width="560"></p>
 
-| Orca state | What the orca does |
-|---|---|
-| `idle` | Rests at the surface, breathes slowly and blows a spout |
-| `waiting` | Spy-hops and peeks around |
-| `waving` | Spy-hops and waves a flipper |
-| `jumping` (hover) | Full breach with a splash |
-| `running-right` / `running-left` (drag) | Porpoises along the surface |
-| `running` (agent working) | Fast porpoising with heavy spray |
-| `review` (agent done) | Airborne breach with droplets and glints |
-| `failed` | Drooped fin, bubbles and a small rain cloud |
+| Orca state | When Orca plays it | What the orca does |
+|---|---|---|
+| `idle` | Nothing is running | Rests at the surface, breathes slowly and blows a spout |
+| `waiting` | An agent is blocked and needs you | Spy-hops and peeks around |
+| `running` | An agent is working | Fast porpoising with heavy spray |
+| `review` | An agent finished | Airborne breach with droplets and glints |
+| `jumping` | You hover over the pet | Full breach with a splash |
+| `running-right` / `running-left` | You drag the pet | Porpoises along the surface |
+| `failed` | Not used by Orca yet | Drooped fin, bubbles and a small rain cloud |
+| `waving` | Not used by Orca yet | Spy-hops and waves a flipper |
 
 ## Install
 
